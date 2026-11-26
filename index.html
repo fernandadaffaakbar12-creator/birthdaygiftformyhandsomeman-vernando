@@ -525,8 +525,15 @@
             </p>
             <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Jenny</p>
 
-            <!-- Tombol Tiup Lilin -->
-            <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin</button>
+            <div class="final-action-buttons">
+                <!-- Tombol Tiup Lilin -->
+                <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin</button>
+
+                <!-- Tombol Convert Website ke Video -->
+                <button id="btn-convert-video" class="btn-convert-video" type="button" onclick="bukaModalExportVideo()">
+                    🎬 Simpan Jadi Video
+                </button>
+            </div>
         </section>
 
         <!-- HALAMAN TIUP LILIN (Full Screen Overlay) -->
@@ -739,8 +746,117 @@
             <p id="modal-caption" class="aesthetic-font"></p>
         </div>
 
+        <!-- MODAL CONVERT WEBSITE KE VIDEO -->
+        <div id="video-export-modal" class="video-export-modal" role="dialog" aria-modal="true"
+            aria-labelledby="export-modal-title">
+            <div class="video-export-box">
+                <button type="button" class="video-export-close" onclick="tutupModalExportVideo()"
+                    aria-label="Tutup">✕</button>
+
+                <h3 id="export-modal-title" class="video-export-title">🎬 Simpan Jadi Video</h3>
+                <p class="video-export-subtitle">Ubah seluruh kenangan di website ini menjadi video romantis lengkap
+                    dengan musiknya.</p>
+
+                <div id="export-file-warning" class="export-file-warning" style="display: none;">
+                    ⚠️ Website dibuka langsung dari file lokal (<code>file://</code>). Jalankan lewat <b>Live Server</b>
+                    atau link website (HTTPS) agar browser mengizinkan ekspor video dengan gambar &amp; musik.
+                </div>
+
+                <!-- View 1: Pengaturan -->
+                <div id="export-view-config" class="export-view">
+                    <div class="export-field">
+                        <label for="export-music-select">Lagu Backsound</label>
+                        <select id="export-music-select" class="export-select"></select>
+                    </div>
+
+                    <div class="export-field-row">
+                        <div class="export-field">
+                            <label for="export-ratio-select">Rasio Video</label>
+                            <select id="export-ratio-select" class="export-select">
+                                <option value="9:16" selected>📱 9:16 Portrait (Story/Reels)</option>
+                                <option value="16:9">🖥️ 16:9 Landscape</option>
+                            </select>
+                        </div>
+
+                        <div class="export-field">
+                            <label for="export-duration-select">Durasi</label>
+                            <select id="export-duration-select" class="export-select">
+                                <option value="standard" selected>✨ Standar (~39 dtk)</option>
+                                <option value="full">💌 Santai (~57 dtk)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="export-actions">
+                        <button type="button" class="export-btn-primary" onclick="mulaiConvertWebsiteKeVideo()">
+                            ✨ Mulai Buat Video
+                        </button>
+                        <button type="button" id="btn-live-record-desktop" class="export-btn-secondary"
+                            onclick="mulaiRekamLayarAsli()" style="display: none;">
+                            🖥️ Rekam Layar Live Scroll (PC)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- View 2: Progress Render + Live Preview -->
+                <div id="export-view-progress" class="export-view" style="display: none;">
+                    <div class="export-canvas-wrap">
+                        <canvas id="export-preview-canvas"></canvas>
+                    </div>
+
+                    <div class="export-progress-header">
+                        <span id="export-status-text">Menyiapkan render...</span>
+                        <span id="export-progress-percent">0%</span>
+                    </div>
+                    <div class="export-progress-bar">
+                        <div id="export-progress-fill" class="export-progress-fill"></div>
+                    </div>
+                    <p class="export-tip">Tetap buka halaman ini selama video dibuat ya ✨</p>
+
+                    <button type="button" class="export-btn-cancel" onclick="batalExportVideo()">Batal</button>
+                </div>
+
+                <!-- View 3: Hasil & Download -->
+                <div id="export-view-result" class="export-view" style="display: none;">
+                    <div class="export-result-wrap">
+                        <video id="export-result-video" controls playsinline webkit-playsinline></video>
+                    </div>
+                    <p id="export-result-meta" class="export-result-meta"></p>
+
+                    <div class="export-actions">
+                        <button type="button" class="export-btn-primary" onclick="downloadHasilVideo()">
+                            ⬇️ Download Video
+                        </button>
+                        <button type="button" id="btn-share-video" class="export-btn-secondary"
+                            onclick="bagikanHasilVideo()" style="display: none;">
+                            📤 Bagikan Video
+                        </button>
+                        <button type="button" class="export-btn-ghost" onclick="kembaliKePengaturanExport()">
+                            🔄 Buat Ulang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- View 4: Error -->
+                <div id="export-view-error" class="export-view" style="display: none;">
+                    <p id="export-error-msg" class="export-error-msg"></p>
+                    <button type="button" class="export-btn-primary" onclick="kembaliKePengaturanExport()">
+                        Coba Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Pill saat mode Rekam Layar Live Scroll aktif -->
+        <div id="live-rec-pill" class="live-rec-pill">
+            <span class="live-rec-dot"></span>
+            <span>Merekam halaman...</span>
+            <button type="button" class="live-rec-stop-btn" onclick="hentikanRekamLayarAsli()">⏹️ Selesai</button>
+        </div>
+
     </div>
     <script src="script.js"></script>
+    <script src="video-exporter.js"></script>
 </body>
 
 </html>

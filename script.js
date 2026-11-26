@@ -560,6 +560,12 @@ const PLAYLIST = [
         artist: "Wang Su Long",
         src: "audio/You dian tian~lyrics Wang Su Long.mp3",
         cover: "img/so.jpeg"
+    },
+    {
+        title: "Like A Sunny Day, Like A Rainy Day",
+        artist: "Silence Wang",
+        src: "audio/Like A Sunny Day, Like A Rainy Day - Silence Wang.mp3",
+        cover: "img/so.jpeg"
     }
 ];
 
