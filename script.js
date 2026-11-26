@@ -3,7 +3,7 @@
 // ==========================================
 (function () {
     const PARTICLE_COUNT = 80;
-    const LOVE_TEXTS = ['I love you', 'urel', 'urel', 'urel', '♡', 'urel', 'urel', 'urel'];
+    const LOVE_TEXTS = ['I love you', 'vernando', 'venvenn', 'venn', '♡', 'vernando', 'venven', 'vernando'];
 
     // Parametric heart shape formula
     function heartX(t) {
@@ -175,7 +175,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "2709";
+        const SECRET_PIN = "2727";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -369,79 +369,32 @@
 })();
 
 // ==========================================
-// 1. FUNGSI FOTO MEMBESAR (LIGHTBOX) & PEMUTAR MUSIK
+// 1. FUNGSI FOTO MEMBESAR (LIGHTBOX)
 // ==========================================
 document.addEventListener("DOMContentLoaded", function () {
-    const daftarFoto = document.querySelectorAll('.gallery-scroll img, .polaroid, .planet-card');
+    const daftarFoto = document.querySelectorAll('.gallery-scroll img, .polaroid');
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
-    const modalIframe = document.getElementById('modal-iframe'); // Panggil elemen iframe
     const modalCaption = document.getElementById('modal-caption');
 
     if (daftarFoto.length > 0 && modal && modalImg) {
         daftarFoto.forEach(foto => {
             foto.addEventListener('click', function () {
-
-                // Reset layar setiap kali diklik
                 if (modalCaption) modalCaption.innerText = "";
-                modalImg.style.display = 'block'; // Tampilkan foto sebagai default
-                modalIframe.style.display = 'none'; // Sembunyikan musik sebagai default
-                modalIframe.src = ""; // Kosongkan lagu sebelumnya
+                modalImg.style.display = 'block';
 
-                // A. JIKA YANG DIKLIK ADALAH KARTU LAGU/VIDEO (Punya data-embed)
-                if (this.classList.contains('planet-card') && this.hasAttribute('data-embed')) {
-                    modalImg.style.display = 'none'; // Sembunyikan foto
-                    modalIframe.style.display = 'block'; // Tampilkan alat musik/video
-
-                    let embedUrl = this.getAttribute('data-embed');
-                    const isYtShort = this.getAttribute('data-type') === 'yt-short' || embedUrl.includes('youtube.com/shorts/');
-
-                    // Konversi link youtube.com/shorts/ID menjadi youtube.com/embed/ID agar bisa diputar di dalam iframe
-                    if (embedUrl.includes('youtube.com/shorts/')) {
-                        embedUrl = embedUrl.replace('youtube.com/shorts/', 'www.youtube.com/embed/').replace('https://www.www.', 'https://www.');
-                    }
-
-                    modalIframe.src = embedUrl; // Masukkan link
-
-                    // Hapus class lama
-                    modalIframe.classList.remove('iframe-spotify', 'iframe-youtube', 'iframe-youtube-short', 'iframe-facebook');
-
-                    // Deteksi platform untuk penyesuaian rasio (9:16 untuk YT Shorts/Facebook, 16:9 untuk YouTube biasa, Kotak untuk Spotify)
-                    if (isYtShort) {
-                        modalIframe.classList.add('iframe-youtube-short');
-                    } else if (embedUrl.includes('youtube.com') || embedUrl.includes('youtu.be')) {
-                        modalIframe.classList.add('iframe-youtube');
-                    } else if (embedUrl.includes('spotify.com')) {
-                        modalIframe.classList.add('iframe-spotify');
-                    } else if (embedUrl.includes('facebook.com')) {
-                        modalIframe.classList.add('iframe-facebook');
-                    }
-
-                    const customCaption = this.getAttribute('data-caption');
-                    const teksCaption = customCaption ? customCaption : this.querySelector('.planet-caption').innerText;
-                    if (modalCaption) modalCaption.innerText = teksCaption;
-                }
-                // B. JIKA YANG DIKLIK ADALAH KARTU 3D BIASA (Bukan Lagu)
-                else if (this.classList.contains('planet-card')) {
-                    modalImg.src = this.querySelector('img').src;
-                    modalImg.style.aspectRatio = "3 / 4";
-
-                    const customCaption = this.getAttribute('data-caption');
-                    const teksCaption = customCaption ? customCaption : this.querySelector('.planet-caption').innerText;
-                    if (modalCaption) modalCaption.innerText = teksCaption;
-                }
-                // C. JIKA YANG DIKLIK ADALAH POLAROID
-                else if (this.classList.contains('polaroid')) {
+                // A. JIKA YANG DIKLIK ADALAH POLAROID
+                if (this.classList.contains('polaroid')) {
                     modalImg.src = this.querySelector('img').src;
                     modalImg.style.aspectRatio = "3 / 4";
                     modalImg.style.objectFit = "cover";
                 }
-                // D. JIKA YANG DIKLIK ADALAH GALERI CINTA
+                // B. JIKA YANG DIKLIK ADALAH GALERI CINTA
                 else {
                     modalImg.src = this.src;
-                    modalImg.style.width = "88vw";
-                    modalImg.style.maxWidth = "420px";
-                    modalImg.style.aspectRatio = "3 / 4";
+                    modalImg.style.width = "auto";
+                    modalImg.style.maxWidth = "88vw";
+                    modalImg.style.aspectRatio = "9 / 16";
                     modalImg.style.objectFit = "cover";
                 }
 
@@ -457,17 +410,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-// Fungsi Menutup Layar & Mematikan Lagu
+// Fungsi Menutup Layar Lightbox
 function tutupModal() {
     const modal = document.getElementById('image-modal');
-    const modalIframe = document.getElementById('modal-iframe');
 
     if (modal) {
         modal.classList.remove('show-modal');
-        // KUNCI PENTING: Mengosongkan src agar lagu berhenti berputar saat ditutup
-        if (modalIframe) {
-            modalIframe.src = "";
-        }
     }
 }
 
@@ -602,21 +550,15 @@ function ketikTeks(elemen, teks) {
 // ==========================================
 const PLAYLIST = [
     {
-        title: "About You",
-        artist: "The 1975",
-        src: "audio/About-You.mp3",
-        cover: "img/so.jpeg"
-    },
-    {
         title: "Shape of My Heart",
         artist: "Backstreet Boys",
         src: "audio/Shape of My Heart.mp3",
         cover: "img/so.jpeg"
     },
     {
-        title: "My Love",
-        artist: "Westlife",
-        src: "audio/Westlife - My Love Lyrics.mp3",
+        title: "You Dian Tian",
+        artist: "Wang Su Long",
+        src: "audio/You dian tian~lyrics Wang Su Long.mp3",
         cover: "img/so.jpeg"
     }
 ];

@@ -456,115 +456,6 @@ body {
 }
 
 /* =========================================
-   KAROUSEL 3D (Slide 3 - Tentangmu)
-========================================= */
-.solar-system {
-    position: relative;
-    width: 100%;
-    height: 550px;
-    /* Ditinggikan agar muat kartu yang membesar */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1500px;
-    /* Diperbesar agar efek 3D tetap proporsional */
-    overflow: visible;
-    margin-top: 20px;
-}
-
-/* Lintasan Orbit yang Berputar */
-.orbit-track {
-    position: absolute;
-    width: 220px;
-    /* Lebar foto DIPERBESAR (sebelumnya 180px) */
-    height: 330px;
-    /* Tinggi foto DIPERBESAR (sebelumnya 270px) */
-    transform-style: preserve-3d;
-    animation: spin-orbit 25s linear infinite;
-    z-index: 1;
-}
-
-.orbit-track:hover {
-    animation-play-state: paused;
-}
-
-@keyframes spin-orbit {
-    0% {
-        transform: rotateY(0deg);
-    }
-
-    100% {
-        transform: rotateY(-360deg);
-    }
-}
-
-/* Desain Bingkai Foto (Planet) */
-.planet-card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 15px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-    transition: border-color 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-}
-
-.planet-card:hover {
-    border-color: #ffb6c1;
-    box-shadow: 0 0 25px #ffb6c1;
-}
-
-.planet-card img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-}
-
-.planet-caption {
-    font-size: 0.85rem;
-    font-weight: 500;
-    font-style: italic;
-    color: #ffffff;
-    line-height: 1.2;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
-}
-
-/* Jarak Orbit DIPERBESAR (TranslateZ) agar kartu tidak berdempetan */
-.item1 {
-    transform: rotateY(0deg) translateZ(340px);
-}
-
-.item2 {
-    transform: rotateY(72deg) translateZ(340px);
-}
-
-.item3 {
-    transform: rotateY(144deg) translateZ(340px);
-}
-
-.item4 {
-    transform: rotateY(216deg) translateZ(340px);
-}
-
-.item5 {
-    transform: rotateY(288deg) translateZ(340px);
-}
-
-/* =========================================
    DESAIN LAYAR FOTO MEMBESAR (LIGHTBOX)
 ========================================= */
 #image-modal {
@@ -599,50 +490,6 @@ body {
     box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
     transform: scale(0.7);
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* Desain dasar iframe (akan diubah rasionya via JS) */
-#modal-iframe {
-    display: none;
-    border-radius: 15px;
-    box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
-    transform: scale(0.7);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* Rasio khusus untuk Spotify (Kotak) */
-#modal-iframe.iframe-spotify {
-    width: 90vw;
-    max-width: 350px;
-    height: 152px;
-}
-
-/* Rasio khusus untuk YouTube (16:9 Landscape) */
-#modal-iframe.iframe-youtube {
-    width: 90vw;
-    max-width: 650px;
-    aspect-ratio: 16 / 9;
-    height: auto; /* Tinggi otomatis menyesuaikan aspect ratio */
-}
-
-/* Rasio khusus untuk YouTube Shorts (9:16 Portrait) */
-#modal-iframe.iframe-youtube-short {
-    width: 82vw;
-    max-width: 315px;
-    aspect-ratio: 9 / 16;
-    max-height: 75vh;
-    height: auto;
-}
-
-/* Rasio khusus untuk Facebook (9:16 Portrait untuk Reels) */
-#modal-iframe.iframe-facebook {
-    width: 267px;
-    height: 476px;
-    max-height: 80vh;
-}
-
-#image-modal.show-modal #modal-iframe {
-    transform: scale(1);
 }
 
 /* Desain teks caption di layar membesar */
@@ -768,8 +615,8 @@ body {
 .scratch-card {
     position: relative;
     flex: 0 0 auto;
-    width: 285px;
-    aspect-ratio: 3 / 4;
+    width: 250px;
+    aspect-ratio: 9 / 16;
     border-radius: 12px;
     border: 2px solid rgba(255, 255, 255, 0.3) !important;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5) !important;
@@ -942,10 +789,9 @@ body {
     box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
 }
 
-/* Rasio aspek sesuai dimensi asli file video (848x478) */
-#video-card-1 .video-media-box,
-#video-card-2 .video-media-box {
-    aspect-ratio: 848 / 478;
+/* Rasio aspek sesuai dimensi asli file video/1.mp4 (720x1280 - 9:16 Portrait) */
+#video-card-1 .video-media-box {
+    aspect-ratio: 720 / 1280;
 }
 
 .memory-video {
@@ -1441,44 +1287,6 @@ body {
 ========================================= */
 @media (max-width: 600px) {
 
-    /* =========================================
-       PENYESUAIAN MOBILE UNTUK KAROUSEL 3D
-    ========================================= */
-    .solar-system {
-        height: 450px;
-    }
-
-    .orbit-track {
-        width: 180px;
-        /* Ukuran HP juga ikut diperbesar */
-        height: 270px;
-    }
-
-    .planet-caption {
-        font-size: 0.95rem;
-    }
-
-    /* Menyesuaikan jarak orbit di HP */
-    .item1 {
-        transform: rotateY(0deg) translateZ(200px);
-    }
-
-    .item2 {
-        transform: rotateY(72deg) translateZ(200px);
-    }
-
-    .item3 {
-        transform: rotateY(144deg) translateZ(200px);
-    }
-
-    .item4 {
-        transform: rotateY(216deg) translateZ(200px);
-    }
-
-    .item5 {
-        transform: rotateY(288deg) translateZ(200px);
-    }
-
     #main-content {
         padding: 30px 15px;
     }
@@ -1494,14 +1302,14 @@ body {
     }
 
     .gallery-scroll {
-        padding: 20px calc(50% - min(42vw, 165px));
+        padding: 20px calc(50% - min(36vw, 140px));
         gap: 16px;
     }
 
     .scratch-card {
-        width: 84vw;
-        max-width: 330px;
-        aspect-ratio: 3 / 4;
+        width: 72vw;
+        max-width: 280px;
+        aspect-ratio: 9 / 16;
         border-radius: 14px;
     }
 
@@ -2099,7 +1907,7 @@ body {
 }
 
 /* =========================================
-   BIRTHDAY CAKE (Aesthetic Coquette 2-Tier + Lilin 17)
+   BIRTHDAY CAKE (Milk Chocolate 2-Tier + Lilin 27)
 ========================================= */
 .cake-container {
     display: flex;
@@ -2119,7 +1927,7 @@ body {
     position: relative;
 }
 
-.candles-number-17 {
+.candles-number-27 {
     gap: 6px;
 }
 
@@ -2131,8 +1939,8 @@ body {
 }
 
 .number-candle {
-    filter: drop-shadow(0 4px 10px rgba(255, 165, 200, 0.35))
-            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    filter: drop-shadow(0 4px 10px rgba(242, 200, 130, 0.35))
+            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 }
 
 .candle-number-svg {
@@ -2143,8 +1951,8 @@ body {
     z-index: 2;
 }
 
-.candle-one .candle-number-svg {
-    width: 44px;
+.candle-two .candle-number-svg {
+    width: 48px;
 }
 
 .candle-seven .candle-number-svg {
@@ -2242,7 +2050,7 @@ body {
 }
 
 /* =========================================
-   KUE COQUETTE VINTAGE 2 TINGKAT
+   KUE COKLAT SUSU VINTAGE 2 TINGKAT
 ========================================= */
 .cake.aesthetic-cake {
     position: relative;
@@ -2258,27 +2066,27 @@ body {
     overflow: visible;
 }
 
-/* Tingkat Atas (Blush Rose Buttercream) */
+/* Tingkat Atas (Creamy Milk Chocolate Buttercream) */
 .cake-tier-top {
     width: 152px;
     height: 58px;
     border-radius: 14px 14px 4px 4px;
     background: linear-gradient(
         90deg,
-        #ffe0eb 0%,
-        #ffc4d8 22%,
-        #ffb3cc 58%,
-        #f295b6 88%,
-        #e27ea3 100%
+        #b9875d 0%,
+        #9e6c44 22%,
+        #8a5933 58%,
+        #754825 88%,
+        #5f3719 100%
     );
     box-shadow:
-        inset 0 6px 10px rgba(255, 255, 255, 0.55),
-        inset 0 -4px 8px rgba(185, 80, 120, 0.22),
-        0 6px 14px rgba(35, 10, 28, 0.35);
+        inset 0 6px 10px rgba(255, 235, 210, 0.32),
+        inset 0 -4px 8px rgba(60, 28, 10, 0.35),
+        0 6px 14px rgba(25, 10, 4, 0.45);
     z-index: 4;
 }
 
-/* Tingkat Bawah (Pearl Vanilla Cream) */
+/* Tingkat Bawah (Soft Milk Chocolate Cream) */
 .cake-tier-bottom {
     width: 218px;
     height: 76px;
@@ -2286,16 +2094,16 @@ body {
     border-radius: 14px 14px 10px 10px;
     background: linear-gradient(
         90deg,
-        #ffffff 0%,
-        #fff7fa 24%,
-        #ffeef4 62%,
-        #fad5e3 90%,
-        #eec0d2 100%
+        #d8b38f 0%,
+        #c89c74 24%,
+        #b6875d 62%,
+        #9c6d45 90%,
+        #845833 100%
     );
     box-shadow:
-        inset 0 6px 12px rgba(255, 255, 255, 0.8),
-        inset 0 -6px 10px rgba(205, 125, 155, 0.25),
-        0 10px 24px rgba(20, 6, 22, 0.45);
+        inset 0 6px 12px rgba(255, 242, 224, 0.45),
+        inset 0 -6px 10px rgba(85, 45, 18, 0.32),
+        0 10px 24px rgba(18, 8, 4, 0.5);
     z-index: 3;
 }
 
@@ -2307,10 +2115,10 @@ body {
     height: 100%;
     pointer-events: none;
     z-index: 4;
-    filter: drop-shadow(0 1px 2px rgba(155, 70, 105, 0.25));
+    filter: drop-shadow(0 1px 2px rgba(65, 32, 12, 0.35));
 }
 
-/* Baris Krim Piping Scallop (Shell Border) */
+/* Baris Krim Piping Scallop (Vanilla Milk Cream) */
 .piping-row {
     position: absolute;
     left: -3px;
@@ -2326,10 +2134,10 @@ body {
     width: 18px;
     height: 12px;
     border-radius: 50% 50% 42% 42%;
-    background: radial-gradient(circle at 38% 32%, #ffffff 0%, #fff2f6 62%, #f4c8d8 100%);
+    background: radial-gradient(circle at 38% 32%, #fffdf8 0%, #f7e9d4 62%, #d8b791 100%);
     box-shadow:
-        0 2px 4px rgba(165, 85, 115, 0.22),
-        inset 0 2px 2px rgba(255, 255, 255, 0.95);
+        0 2px 4px rgba(70, 36, 15, 0.28),
+        inset 0 2px 2px rgba(255, 255, 255, 0.9);
 }
 
 .piping-top-edge {
@@ -2356,7 +2164,7 @@ body {
     height: 13px;
 }
 
-/* Lelehan Ganache Rose Glossy di Tier Bawah */
+/* Lelehan Ganache Coklat Glossy di Tier Bawah */
 .cake-drips {
     position: absolute;
     top: 2px;
@@ -2373,10 +2181,10 @@ body {
     width: 14px;
     height: 18px;
     border-radius: 0 0 10px 10px;
-    background: linear-gradient(180deg, #ffabc7 0%, #f586ae 65%, #e36a97 100%);
+    background: linear-gradient(180deg, #6e3f20 0%, #522c14 65%, #3a1d0b 100%);
     box-shadow:
-        0 2px 5px rgba(175, 70, 110, 0.25),
-        inset 2px 0 3px rgba(255, 255, 255, 0.45);
+        0 2px 5px rgba(45, 20, 6, 0.4),
+        inset 2px 0 3px rgba(255, 224, 190, 0.28);
     animation: frostDrip 3.2s ease-in-out infinite alternate;
 }
 
@@ -2402,7 +2210,7 @@ body {
     100% { transform: scaleY(1.08); }
 }
 
-/* Pedestal Cake Stand Porselen & List Emas */
+/* Pedestal Cake Stand Porselen Krim & List Emas */
 .cake-stand {
     display: flex;
     flex-direction: column;
@@ -2414,12 +2222,12 @@ body {
 .cake-stand-plate {
     width: 248px;
     height: 13px;
-    background: linear-gradient(180deg, #ffffff 0%, #fff0f5 55%, #e5b8c9 100%);
-    border-top: 2px solid #f5dca4;
+    background: linear-gradient(180deg, #fffdf9 0%, #f5eadb 55%, #d6bfa1 100%);
+    border-top: 2px solid #f0c97e;
     border-radius: 50% / 35% 35% 65% 65%;
     box-shadow:
         0 6px 18px rgba(0, 0, 0, 0.5),
-        0 0 22px rgba(255, 182, 193, 0.32),
+        0 0 22px rgba(235, 195, 135, 0.32),
         inset 0 2px 3px rgba(255, 255, 255, 0.95);
 }
 
@@ -2427,17 +2235,17 @@ body {
     width: 34px;
     height: 18px;
     margin-top: -2px;
-    background: linear-gradient(90deg, #e5b8c9 0%, #fff5f8 38%, #ffffff 55%, #e2b2c4 100%);
+    background: linear-gradient(90deg, #d6bfa1 0%, #faf2e6 38%, #fffdf9 55%, #cfb696 100%);
     clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
-    box-shadow: inset 0 3px 6px rgba(140, 75, 100, 0.25);
+    box-shadow: inset 0 3px 6px rgba(95, 60, 30, 0.25);
 }
 
 .cake-stand-base {
     width: 108px;
     height: 10px;
     margin-top: -1px;
-    background: linear-gradient(180deg, #fff5f8 0%, #f3cddb 65%, #d69eb4 100%);
-    border-top: 1.5px solid #f5dca4;
+    background: linear-gradient(180deg, #faf2e6 0%, #e5d1b7 65%, #bfa483 100%);
+    border-top: 1.5px solid #f0c97e;
     border-radius: 50% 50% 40% 40% / 75% 75% 25% 25%;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
 }
@@ -2451,7 +2259,7 @@ body {
     transform: translateX(-50%);
     width: 280px;
     height: 75px;
-    background: radial-gradient(ellipse, rgba(255, 190, 210, 0.34), rgba(255, 230, 180, 0.14) 48%, transparent 74%);
+    background: radial-gradient(ellipse, rgba(235, 190, 130, 0.34), rgba(180, 120, 70, 0.16) 48%, transparent 74%);
     border-radius: 50%;
     z-index: 0;
     pointer-events: none;
